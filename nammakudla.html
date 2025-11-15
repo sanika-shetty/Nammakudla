@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namma Kudla - Discover Mangaluru</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional styles for images */
+        .blog-image img,
+        .destination-bg img,
+        .about-image img,
+        .hero-banner {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .destination-bg {
+            position: relative;
+        }
+
+        .destination-bg img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: transform 0.3s;
+        }
+
+        .destination-card:hover .destination-bg img {
+            transform: scale(1.1);
+        }
+
+        .about-image {
+            height: 400px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .hero-banner {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                              url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .gallery-section {
+            padding: 4rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .guide-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo" onclick="showSection('home')">
+                <i class="fas fa-umbrella-beach"></i>
+                <span>Namma Kudla</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('blog')">Blog</a></li>
+                <li><a href="#" onclick="showSection('destinations')">Destinations</a></li>
+                <li><a href="#" onclick="showSection('guides')">Guides</a></li>
+                <li><a href="#" onclick="showSection('gallery')">Gallery</a></li>
+                <li><a href="#" onclick="showSection('stories')">Stories</a></li>
+                <li><a href="#" onclick="showSection('about')">About</a></li>
+                <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <!-- Hero Banner with Background Image -->
+        <div class="hero-banner">
+            <div class="hero-content">
+                <h1>Welcome to Namma Kudla</h1>
+                <p>Discover the rich cultural heritage, stunning beaches, and vibrant traditions of Mangaluru</p>
+                <a href="#" class="hero-btn" onclick="showSection('destinations')">Explore Destinations</a>
+            </div>
+        </div>
+
+        <!-- About Preview -->
+        <div class="about-section">
+            <div class="container">
+                <h2 class="section-title">About Namma Kudla</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Experience the Magic of Mangaluru</h3>
+                        <p>Mangaluru, affectionately known as Kudla in the local Tulu language, is a coastal city blessed with pristine beaches, ancient temples, and a unique cultural tapestry. Nestled between the Western Ghats and the Arabian Sea, this port city offers a perfect blend of natural beauty and urban sophistication.</p>
+                        <p>From the serene shores of Panambur Beach to the architectural marvel of St. Aloysius Chapel, from the spiritual ambiance of Kudroli Temple to the bustling markets of Hampankatta, Mangaluru captivates every visitor with its warmth and diversity.</p>
+                        <p>Our mission is to help travelers discover the hidden gems, savor the authentic Mangalorean cuisine, and experience the legendary hospitality that makes Kudla truly special.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="mangalore.jpg"width="500" alt="Mangaluru Cityscape">
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stat-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>25+</h3>
+                        <p>Tourist Destinations</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>15+</h3>
+                        <p>Expert Guides</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-book"></i>
+                        <h3>50+</h3>
+                        <p>Travel Stories</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <h3>4.8</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Posts -->
+        <div class="container">
+            <h2 class="section-title">Featured Travel Stories</h2>
+            <div class="blog-grid" id="featuredPosts"></div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="newsletter">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to our newsletter for the latest travel tips and destination guides</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+            </form>
+            <div class="success-message" id="newsletterSuccess">
+                <i class="fas fa-check-circle"></i> Thank you for subscribing!
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section">
+        <div class="container">
+            <h2 class="section-title">Travel Blog</h2>
+            
+            <!-- Search & Filter -->
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search blog posts...">
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="beaches">Beaches</option>
+                        <option value="temples">Temples</option>
+                        <option value="food">Food & Cuisine</option>
+                        <option value="culture">Culture</option>
+                        <option value="adventure">Adventure</option>
+                    </select>
+                    <button class="search-btn" onclick="filterBlog()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+
+            <div class="blog-grid" id="blogPosts"></div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="section">
+        <div class="container">
+            <h2 class="section-title">Popular Destinations</h2>
+            <div class="destinations-grid" id="destinationsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Guides Section -->
+    <section id="guides" class="section">
+        <div class="container">
+            <h2 class="section-title">Meet Our Expert Guides</h2>
+            <div class="guides-grid" id="guidesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <div class="gallery-section">
+            <h2 class="section-title">Photo Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400" alt="Beach Sunset">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=400" alt="Temple Architecture">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400" alt="Local Cuisine">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=400" alt="Coastal View">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?w=400" alt="Historic Building">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400" alt="Beach Activities">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?w=400" alt="Street Food">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=400" alt="Cultural Festival">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400" alt="Sunset Beach">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400" alt="City View">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1571053748382-141b7de59b88?w=400" alt="Traditional Market">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1601197213936-e21bdf9d5170?w=400" alt="Nature Trail">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories Section -->
+    <section id="stories" class="section">
+        <div class="container">
+            <h2 class="section-title">Travel Stories</h2>
+            <div class="blog-grid" id="storiesGrid"></div>
+            
+            <!-- Share Your Story -->
+            <div class="share-story-section">
+                <h3>Share Your Kudla Experience</h3>
+                <form class="story-form" onsubmit="submitStory(event)">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="text" placeholder="Story Title" required>
+                    <select required>
+                        <option value="">Select Category</option>
+                        <option value="beaches">Beaches</option>
+                        <option value="temples">Temples</option>
+                        <option value="food">Food & Cuisine</option>
+                        <option value="culture">Culture</option>
+                        <option value="adventure">Adventure</option>
+                    </select>
+                    <textarea placeholder="Share your experience..." rows="6" required></textarea>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-share"></i> Share Story
+                    </button>
+                </form>
+                <div class="success-message" id="storySuccess">
+                    <i class="fas fa-check-circle"></i> Your story has been submitted!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Namma Kudla</h2>
+            <div class="about-detailed">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Our Story</h3>
+                        <p>Namma Kudla is more than just a travel blog—it's a celebration of Mangaluru's rich heritage, diverse culture, and warm hospitality. Founded by passionate locals and travel enthusiasts, our platform aims to showcase the hidden gems and well-known treasures of this beautiful coastal city.</p>
+                        
+                        <h3>What Makes Mangaluru Special?</h3>
+                        <p><strong>Cultural Diversity:</strong> Mangaluru is a melting pot of cultures, languages, and traditions. From Tulu, Konkani, and Kannada to Beary and Havyaka communities, the city thrives on its multicultural identity.</p>
+                        
+                        <p><strong>Pristine Beaches:</strong> With miles of coastline along the Arabian Sea, Mangaluru boasts some of Karnataka's most beautiful beaches including Panambur, Tannirbhavi, Someshwara, and Surathkal.</p>
+                        
+                        <p><strong>Culinary Paradise:</strong> Famous for its spicy seafood, ghee roast, neer dosa, goli baje, and the iconic Mangalorean fish curry, the city is a food lover's dream destination.</p>
+                        
+                        <p><strong>Historical Heritage:</strong> Ancient temples, colonial churches, and historical monuments tell the story of Mangaluru's rich past as an important trading port.</p>
+                        
+                        <p><strong>Natural Beauty:</strong> Surrounded by the Western Ghats on one side and the Arabian Sea on the other, Mangaluru offers breathtaking landscapes and biodiversity.</p>
+                        
+                        <h3>Our Mission</h3>
+                        <p>To connect travelers with authentic local experiences, promote responsible tourism, and preserve the cultural heritage of Mangaluru while supporting local communities and businesses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Address</h3>
+                        <p>Hampankatta, Mangaluru<br>Karnataka, India - 575001</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-phone"></i>
+                        <h3>Phone</h3>
+                        <p>+91 824 1234567<br>+91 98765 43210</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>info@nammakudla.com<br>support@nammakudla.com</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Working Hours</h3>
+                        <p>Monday - Saturday<br>9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="contact-form-section">
+                    <form class="contact-form" onsubmit="submitContact(event)">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="text" placeholder="Subject" required>
+                        <textarea placeholder="Your Message" rows="6" required></textarea>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                    <div class="success-message" id="contactSuccess">
+                        <i class="fas fa-check-circle"></i> Message sent successfully!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Blog Details -->
+    <div class="modal" id="blogModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Namma Kudla</h3>
+                <p>Your ultimate guide to exploring the beautiful city of Mangaluru. Discover hidden gems, local cuisine, and cultural experiences.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#" onclick="showSection('home')">Home</a>
+                <a href="#" onclick="showSection('blog')">Blog</a>
+                <a href="#" onclick="showSection('destinations')">Destinations</a>
+                <a href="#" onclick="showSection('guides')">Guides</a>
+                <a href="#" onclick="showSection('gallery')">Gallery</a>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="#">Beaches</a>
+                <a href="#">Temples</a>
+                <a href="#">Food & Cuisine</a>
+                <a href="#">Culture</a>
+                <a href="#">Adventure</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Hampankatta, Mangaluru</p>
+                <p><i class="fas fa-phone"></i> +91 824 1234567</p>
+                <p><i class="fas fa-envelope"></i> info@nammakudla.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Namma Kudla. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #ff6b35;"></i> for Mangaluru</p>
+        </div>
+    </footer>
+
+    <script src="script-with-images.js"></script>
+</body>
+</html>
